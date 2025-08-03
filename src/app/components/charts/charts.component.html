@@ -1,0 +1,13 @@
+<div class="chart-container">
+  <canvas
+    *ngIf="isBrowser"
+    baseChart
+    [type]="chartType"
+    [datasets]="chartActualData.datasets"
+    [labels]="chartActualData.labels"
+    [options]="chartOptions"
+  ></canvas>
+  <div *ngIf="!isBrowser" class="flex items-center justify-center h-full text-gray-500">
+    Charts will load in the browser...
+  </div>
+</div>

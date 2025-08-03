@@ -1,0 +1,56 @@
+<div class="flex justify-center items-center min-h-[calc(100vh-64px)] p-4">
+    <mat-card class="w-full max-w-md shadow-lg">
+      <mat-card-header>
+        <mat-card-title class="text-2xl">{{ isEditMode ? 'Edit Workout' : 'Add New Workout' }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="mt-4">
+        <form [formGroup]="workoutForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Activity</mat-label>
+            <input matInput formControlName="activity" placeholder="e.g., Running, Yoga">
+            <mat-error *ngIf="workoutForm.get('activity')?.hasError('required') && workoutForm.get('activity')?.touched">
+              Activity is required.
+            </mat-error>
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Duration (Minutes)</mat-label>
+            <input matInput type="number" formControlName="durationMinutes" placeholder="e.g., 60">
+            <mat-error *ngIf="workoutForm.get('durationMinutes')?.hasError('required') && workoutForm.get('durationMinutes')?.touched">
+              Duration is required.
+            </mat-error>
+            <mat-error *ngIf="workoutForm.get('durationMinutes')?.hasError('min') && workoutForm.get('durationMinutes')?.touched">
+              Duration must be at least 1 minute.
+            </mat-error>
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Calories Burned (Optional)</mat-label>
+            <input matInput type="number" formControlName="caloriesBurned" placeholder="e.g., 300">
+            <mat-error *ngIf="workoutForm.get('caloriesBurned')?.hasError('min') && workoutForm.get('caloriesBurned')?.touched">
+              Calories must be non-negative.
+            </mat-error>
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Choose a date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date" readonly>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="workoutForm.get('date')?.hasError('required') && workoutForm.get('date')?.touched">
+              Date is required.
+            </mat-error>
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Notes (Optional)</mat-label>
+            <textarea matInput formControlName="notes" placeholder="e.g., Felt great after this run."></textarea>
+          </mat-form-field>
+  
+          <button mat-raised-button color="primary" type="submit" [disabled]="workoutForm.invalid">
+            {{ isEditMode ? 'Update Workout' : 'Add Workout' }}
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>

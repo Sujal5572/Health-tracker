@@ -1,0 +1,5 @@
+// You can add component-specific styles here if needed.
+// For now, Tailwind classes in HTML handle most of the layout.
+.mat-mdc-card {
+    @apply rounded-lg; // Apply some Tailwind border-radius
+  }

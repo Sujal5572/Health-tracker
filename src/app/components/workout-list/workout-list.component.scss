@@ -1,0 +1,17 @@
+// You can add component-specific styles here if needed.
+// Most layout is handled by Tailwind classes in HTML.
+
+.mat-mdc-card {
+    @apply rounded-lg;
+  }
+  
+  table {
+    width: 100%;
+  }
+  
+  // Ensure icons are correctly sized
+  mat-icon {
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+  }
